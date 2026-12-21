@@ -8,6 +8,7 @@
 | [gateway](https://github.com/ecommerce-ledger-system/gateway) | 하나뿐인 입구(:8080). `/api/v1/ledger/**`는 ledger-api, 나머지 `/api/v1/**`는 backend 로 | Java 21, Spring Boot 4.2, Spring Cloud Gateway |
 | [backend](https://github.com/ecommerce-ledger-system/backend) | 회원·주문 API (api.ledger.com, :8081). 원장은 ledger-api 를 동기 REST + 보상으로 부름 | Java 21, Spring Boot 3.5, JPA, H2, ArchUnit |
 | [ledger-api](https://github.com/ecommerce-ledger-system/ledger-api) | 원장 API (:8082). 계정·분개 규칙·잔액·월 마감 | Java 21, Spring Boot 3.5, JPA, H2, ArchUnit |
+| [infra](https://github.com/ecommerce-ledger-system/infra) | 여러 서비스에 걸친 설정. `make up` 한 번으로 세 서비스 실행, 계약 확인 스크립트 | Make, Bash |
 | [board](https://github.com/ecommerce-ledger-system/board) | gateway 로 데이터를 칸반 보드처럼 보고 조작하는 로컬 개발용 대시보드 | Next.js 16, React 19, Tailwind CSS 4 |
 
 ## 무엇을 하나요
@@ -50,14 +51,8 @@ CREATED ─→ PAID ─→ PREPARING ─→ SHIPPING ─→ DELIVERED ─→ CON
 JDK 21과 Node.js가 필요합니다. 별도 데이터베이스는 필요 없습니다.
 
 ```bash
-# ledger-api — http://localhost:8082
-cd ledger-api && ./gradlew bootRun
-
-# backend — http://localhost:8081
-cd backend && ./gradlew bootRun
-
-# gateway — http://localhost:8080 (Swagger UI: /swagger-ui.html)
-cd gateway && ./gradlew bootRun
+# ledger-api :8082, backend :8081, gateway :8080 (Swagger UI: http://localhost:8080/swagger-ui.html)
+cd infra && make up        # 끄기: make down, 상태: make ps
 
 # board — http://localhost:3000
 cd board && npm install && npm run dev
