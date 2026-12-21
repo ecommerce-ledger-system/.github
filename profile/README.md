@@ -5,7 +5,7 @@
 
 | 저장소 | 설명 | 기술 |
 |---|---|---|
-| [gateway](https://github.com/ecommerce-ledger-system/gateway) | 하나뿐인 입구(:8080). `/api/v1/ledger/**`는 ledger-api, 나머지 `/api/v1/**`는 backend 로 | Kotlin, Spring Boot 4.2, Spring Cloud Gateway |
+| [gateway](https://github.com/ecommerce-ledger-system/gateway) | 하나뿐인 입구(:8080). `/api/v1/ledger/**`는 ledger-api, 나머지 `/api/v1/**`는 backend 로 | Java 21, Spring Boot 4.2, Spring Cloud Gateway |
 | [backend](https://github.com/ecommerce-ledger-system/backend) | 회원·주문 API (api.ledger.com, :8081). 원장은 ledger-api 를 동기 REST + 보상으로 부름 | Java 21, Spring Boot 3.5, JPA, H2, ArchUnit |
 | [ledger-api](https://github.com/ecommerce-ledger-system/ledger-api) | 원장 API (:8082). 계정·분개 규칙·잔액·월 마감 | Java 21, Spring Boot 3.5, JPA, H2, ArchUnit |
 | [board](https://github.com/ecommerce-ledger-system/board) | gateway 로 데이터를 칸반 보드처럼 보고 조작하는 로컬 개발용 대시보드 | Next.js 16, React 19, Tailwind CSS 4 |
@@ -47,7 +47,7 @@ CREATED ─→ PAID ─→ PREPARING ─→ SHIPPING ─→ DELIVERED ─→ CON
 
 ## 실행해 보기
 
-JDK 21·25(gateway)와 Node.js가 필요합니다. 별도 데이터베이스는 필요 없습니다.
+JDK 21과 Node.js가 필요합니다. 별도 데이터베이스는 필요 없습니다.
 
 ```bash
 # ledger-api — http://localhost:8082
